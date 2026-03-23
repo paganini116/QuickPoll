@@ -128,6 +128,14 @@ def create_app(test_config=None):
     def teardown_db(error=None):
         close_db(error)
 
+    @app.after_request
+    def add_no_cache_headers(response):
+        if app.debug:
+            response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+            response.headers["Pragma"] = "no-cache"
+            response.headers["Expires"] = "0"
+        return response
+
     @app.route("/health")
     def health():
         return jsonify({"status": "ok"})
@@ -241,7 +249,7 @@ def create_app(test_config=None):
         session_voter_id = get_session_voter_id()
 
         if not has_voted(poll_id, session_voter_id):
-            return jsonify({"error": "Vote required"}), 403
+            return jsonify({"results_available": False, "message": "Vote required"}), 200
 
         return jsonify(get_results(poll_id))
 

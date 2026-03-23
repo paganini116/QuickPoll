@@ -1,44 +1,74 @@
 {% extends "base.html" %}
 
 {% block content %}
-  <section class="panel">
-    <h1>QuickPoll</h1>
-    <p class="subtle">Create a quick poll with a question and numbered options.</p>
-
-    <form method="post" action="{{ url_for('create_poll') }}" class="stack">
-      <label for="question">Question</label>
-      <input id="question" name="question" type="text" maxlength="200" required>
-
-      <label for="option-1">Option 1</label>
-      <input id="option-1" name="options" type="text" maxlength="120" required>
-
-      <label for="option-2">Option 2</label>
-      <input id="option-2" name="options" type="text" maxlength="120" required>
-
-      <label for="option-3">Option 3</label>
-      <input id="option-3" name="options" type="text" maxlength="120">
-
-      <label for="option-4">Option 4</label>
-      <input id="option-4" name="options" type="text" maxlength="120">
-
-      <button type="submit">Create Poll</button>
-    </form>
+  <section class="hero panel">
+    <p class="eyebrow">QuickPoll</p>
+    <h1>Ask one clear question. Let the room decide.</h1>
+    <p class="lead">
+      A quiet, focused polling tool for tiny groups. Create a question, add options,
+      and reveal the result only after each person votes.
+    </p>
   </section>
 
-  <section class="panel">
-    <h2>Polls</h2>
-    {% if polls %}
-      <ul class="poll-list">
-        {% for poll in polls %}
-          <li>
-            <a href="{{ url_for('poll_detail', poll_id=poll['id']) }}">
-              {{ poll["question"] }}
-            </a>
-          </li>
-        {% endfor %}
-      </ul>
-    {% else %}
-      <p class="subtle">No polls yet.</p>
-    {% endif %}
+  <section class="layout-grid">
+    <section class="panel panel-card">
+      <div class="section-head">
+        <p class="eyebrow">Create Poll</p>
+        <h2>Start something simple</h2>
+      </div>
+
+      <form method="post" action="{{ url_for('create_poll') }}" class="stack form-stack">
+        <div class="field">
+          <label for="question">Question</label>
+          <input id="question" name="question" type="text" maxlength="200" required>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="option-1">Option 1</label>
+            <input id="option-1" name="options" type="text" maxlength="120" required>
+          </div>
+
+          <div class="field">
+            <label for="option-2">Option 2</label>
+            <input id="option-2" name="options" type="text" maxlength="120" required>
+          </div>
+
+          <div class="field">
+            <label for="option-3">Option 3</label>
+            <input id="option-3" name="options" type="text" maxlength="120">
+          </div>
+
+          <div class="field">
+            <label for="option-4">Option 4</label>
+            <input id="option-4" name="options" type="text" maxlength="120">
+          </div>
+        </div>
+
+        <button type="submit">Create Poll</button>
+      </form>
+    </section>
+
+    <section class="panel panel-card panel-muted">
+      <div class="section-head">
+        <p class="eyebrow">Recent Polls</p>
+        <h2>Open an active question</h2>
+      </div>
+
+      {% if polls %}
+        <ul class="poll-list">
+          {% for poll in polls %}
+            <li class="poll-list-item">
+              <a href="{{ url_for('poll_detail', poll_id=poll['id']) }}">
+                <span class="poll-list-title">{{ poll["question"] }}</span>
+                <span class="poll-list-arrow">View</span>
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="subtle">No polls yet. Your first one will show up here.</p>
+      {% endif %}
+    </section>
   </section>
 {% endblock %}
