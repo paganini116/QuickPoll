@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <section
+    class="panel"
+    data-poll-root
+    data-poll-id="{{ poll['id'] }}"
+    data-has-voted="{{ 'true' if has_voted else 'false' }}"
+  >
+    <h1>{{ poll["question"] }}</h1>
+
+    {% if not has_voted %}
+      <form method="post" action="{{ url_for('vote', poll_id=poll['id']) }}" class="stack">
+        {% for option in options %}
+          <label class="option-card" for="option-{{ option['id'] }}">
+            <span class="option-line">
+              <span class="option-number">{{ option["option_number"] }}.</span>
+              <span>{{ option["option_text"] }}</span>
+            </span>
+            <input
+              id="option-{{ option['id'] }}"
+              type="radio"
+              name="option_id"
+              value="{{ option['id'] }}"
+              required
+            >
+          </label>
+        {% endfor %}
+        <button type="submit">Vote</button>
+      </form>
+    {% else %}
+      <div id="results" class="stack" aria-live="polite">
+        {% for option in results["options"] %}
+          <article class="result-card" data-option-id="{{ option['id'] }}">
+            <div class="result-header">
+              <span>{{ option["option_number"] }}. {{ option["option_text"] }}</span>
+              <span>{{ option["percentage"] }}%</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width: {{ option['percentage'] }}%;"></div>
+            </div>
+            <p class="subtle">{{ option["votes"] }} vote{% if option["votes"] != 1 %}s{% endif %}</p>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
+  </section>
+{% endblock %}
